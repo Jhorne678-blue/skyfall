@@ -1,277 +1,75 @@
-# SKYFALL - Fantasy Extraction Shooter
+# Skyfall - Loot Extraction Game (Godot 4.2+ / GDScript)
 
-A C++ fantasy extraction shooter combining elements from Skyrim, World of Warcraft, Arc Raiders, and Helldivers. Battle through dangerous territories, collect legendary loot, and extract before time runs out!
+A third-person loot extraction game built entirely with **Godot 4.2+** and **GDScript**. Enter raids, collect valuable loot, reach the extraction zone, and build your stash.
 
-## 🎮 Game Overview
+**This is a Godot GDScript project.** No C++, no CMake, no C#, no external build tools.
 
-Skyfall is a fantasy-themed extraction shooter where players choose from unique classes, fight mythical enemies, collect powerful loot, and must successfully extract to keep their rewards. Die before extracting, and you lose everything!
+## Gameplay Loop
 
-## 🌟 Key Features
+1. Launch the game -- **MainMenu** loads
+2. Click **Enter Raid** to deploy into the world
+3. Move with WASD, look with mouse, jump with Space
+4. Find glowing loot pickups scattered across the map
+5. Walk up to a pickup and press **E** to collect it
+6. Navigate to the **Extraction Zone** (marked platform at the edge of the map)
+7. Press **E** in the extraction zone to extract
+8. Extracted loot is saved to your persistent stash (JSON)
+9. View your stash on the main menu -- it persists between sessions
 
-### 🗡️ Six Unique Classes
+## Controls
 
-1. **Mage** - Master of Arcane Magic
-   - Fireball: High damage single-target spell
-   - Frost Nova: AoE crowd control
-   - Meteor Storm: Devastating ultimate
-   - Special: Teleport, Mana Shield
+| Key | Action |
+|-----|--------|
+| W/A/S/D | Move |
+| Mouse | Look |
+| Space | Jump |
+| Shift | Sprint |
+| E | Interact / Pick up / Extract |
+| Escape | Release / capture mouse |
 
-2. **Warrior** - Frontline Tank
-   - Charge: Gap closer with stun
-   - Shield Bash: Interrupt and damage
-   - Berserker Rage: Massive damage boost
-   - Resource: Rage system
-
-3. **Assassin** - Stealth Damage Dealer
-   - Backstab: Critical damage from stealth
-   - Shadow Step: Instant repositioning
-   - Death Mark: Execute low-health targets
-   - Special: Stealth mechanics, poison
-
-4. **Medic** - Team Healer
-   - Healing Wave: Fast single-target heal
-   - Area Heal: Team-wide healing
-   - Resurrection: Revive fallen allies
-   - Special: Health stations, debuff removal
-
-5. **Ranger** - Ranged Physical DPS
-   - Multi-Shot: Hit multiple targets
-   - Explosive Trap: AoE damage trap
-   - Rain of Arrows: Area bombardment
-   - Special: Hunter's mark, rapid fire
-
-6. **Paladin** - Holy Warrior
-   - Holy Strike: Damage + self-heal
-   - Divine Shield: Invulnerability
-   - Hammer of Justice: Massive AoE stun
-   - Special: Team buffs, lay on hands
-
-### 🏹 Combat System
-
-- **Damage Types**: Physical, Magical, Fire, Ice, Poison, Holy, Shadow
-- **Status Effects**: Stun, Slow, Damage over Time
-- **Critical Hits**: Chance-based critical damage
-- **Armor System**: Damage reduction based on armor value
-
-### 👹 Enemy Types
-
-- **Goblins**: Fast, low health
-- **Orcs**: High damage melee fighters
-- **Trolls**: Tanky bruisers
-- **Dark Mages**: Ranged magic casters
-- **Skeletons**: Undead warriors
-- **Dragons**: Massive boss encounters
-
-### 💎 Loot System
-
-- **Rarity Tiers**:
-  - Common (50%)
-  - Uncommon (25%)
-  - Rare (15%)
-  - Epic (7%)
-  - Legendary (2.5%)
-  - Mythic (0.5%)
-
-- **Item Types**:
-  - Weapons (varied damage types)
-  - Consumables (potions, elixirs)
-  - Artifacts (special effects)
-
-### 🚁 Extraction System
-
-- Multiple extraction points across the map
-- 20-30 second extraction timers
-- Must survive in extraction zone
-- Lose all loot if you die before extracting
-
-### 🗺️ Map System
-
-- **Points of Interest**:
-  - Towns (safe zones)
-  - Dungeons (enemy-filled areas)
-  - Boss Arenas (epic encounters)
-  - Loot Caches (high-value rewards)
-  - PvP Zones (player combat)
-
-### 📦 Inventory System
-
-- Weight-based system
-- Slot limitations
-- Item management
-- Strategic choices about what to keep
-
-## 🏗️ Project Structure
+## Project Structure
 
 ```
-skyfall/
-├── CMakeLists.txt
-├── README.md
-├── include/
-│   ├── core/
-│   │   ├── Vector3.h
-│   │   ├── Character.h
-│   │   ├── Item.h
-│   │   └── Inventory.h
-│   ├── classes/
-│   │   ├── Mage.h
-│   │   ├── Warrior.h
-│   │   ├── Assassin.h
-│   │   ├── Medic.h
-│   │   ├── Ranger.h
-│   │   └── Paladin.h
-│   ├── systems/
-│   │   ├── CombatSystem.h
-│   │   ├── ExtractionSystem.h
-│   │   ├── LootSystem.h
-│   │   └── GameSession.h
-│   └── entities/
-│       ├── Enemy.h
-│       └── Map.h
-└── src/
-    ├── main.cpp
-    ├── core/
-    ├── classes/
-    ├── systems/
-    └── entities/
+godot/
+    project.godot              # Godot 4.2+ project file
+    icon.svg                   # Project icon
+    scenes/
+        MainMenu.tscn          # Entry scene -- main menu with stash display
+        Game.tscn               # Raid world with ground, light, loot spawns, extraction
+        Player.tscn             # CharacterBody3D with third-person camera
+        LootPickup.tscn         # Area3D loot item (bobbing box)
+        ExtractionZone.tscn     # Area3D extraction platform
+    scripts/
+        MainMenu.gd            # Menu button logic, stash display
+        Game.gd                 # Loads item database, spawns loot at markers
+        Player.gd               # Third-person controller (WASD + mouse look)
+        LootPickup.gd           # Pickup interaction, adds to inventory
+        ExtractionZone.gd       # Extraction interaction, saves to stash
+        GameManager.gd          # Autoload -- raid state, inventory
+        Stash.gd                # Autoload -- persistent JSON stash
+    data/
+        items.json              # Item database (name, value, weight, rarity)
+        stash.json              # Default empty stash
 ```
 
-## 🔧 Building the Game
+## How to Run
 
-### Requirements
+1. Install [Godot 4.2+](https://godotengine.org/download)
+2. Open Godot and import the `godot/project.godot` file
+3. Press **F5** (or the Play button) to run -- MainMenu.tscn is the entry scene
 
-- C++17 or higher
-- CMake 3.15+
-- GCC, Clang, or MSVC compiler
+## Features
 
-### Build Instructions
+- **Third-person CharacterBody3D controller** with mouse-look camera, sprint, and jump
+- **Loot pickups** spawned from a JSON item database with randomized items
+- **Extraction zone** that saves collected loot to persistent stash
+- **Stash persistence** via JSON (saved to `user://stash.json`)
+- **Main menu** displaying your accumulated stash with a clear button
+- **Item rarity tiers**: common, uncommon, rare, legendary
 
-```bash
-# Create build directory
-mkdir build
-cd build
+## Tech Stack
 
-# Generate build files
-cmake ..
-
-# Compile
-cmake --build .
-
-# Run the game
-./skyfall
-```
-
-### Quick Build
-
-```bash
-# One-liner for Unix/Linux/Mac
-mkdir -p build && cd build && cmake .. && cmake --build . && ./skyfall
-```
-
-## 🎯 Gameplay Loop
-
-1. **Select Class**: Choose your character class
-2. **Deploy**: Enter the game world
-3. **Explore**: Discover points of interest
-4. **Combat**: Fight enemies and bosses
-5. **Loot**: Collect valuable items
-6. **Extract**: Reach extraction point and survive the timer
-7. **Keep Rewards**: Successfully extracted loot is yours!
-
-## 🎮 Demo Modes
-
-The game includes several demo modes:
-
-- **Individual Class Demo**: Test each class's abilities
-- **Full Gameplay Demo**: Experience a complete extraction mission
-- **Boss Fight Demo**: Epic 6-player raid against a dragon
-
-## 🔮 Game Mechanics Inspired By
-
-- **Skyrim**: Fantasy setting, exploration, character progression
-- **World of Warcraft**: Class design, ability systems, raid mechanics
-- **Arc Raiders**: Extraction shooter gameplay loop
-- **Helldivers**: Co-op focus, team-based combat, mission structure
-
-## 🎨 Features Highlight
-
-### Resource Systems
-- **Mana**: Mages, Medics, Paladins
-- **Rage**: Warriors
-- **Energy**: Assassins
-- **Focus**: Rangers
-
-### Combat Mechanics
-- Ability cooldowns
-- Ultimate abilities
-- Resource management
-- Positioning and range
-- Crowd control
-- Team synergies
-
-### Progression Systems
-- Level-based scaling
-- Gear improvements
-- Risk vs. reward decisions
-- Session-based gameplay
-
-## 🚀 Future Expansion Ideas
-
-- Multiplayer networking
-- More character classes
-- Additional enemy types
-- Larger maps
-- Crafting system
-- PvP combat
-- Seasonal events
-- Achievement system
-- Skill trees
-- Guild/clan system
-
-## 📝 Code Architecture
-
-The codebase follows object-oriented principles:
-
-- **Inheritance**: Base Character class extended by all player classes and enemies
-- **Polymorphism**: Virtual functions for abilities
-- **Encapsulation**: Private members with public interfaces
-- **Composition**: Systems use other systems (GameSession manages all subsystems)
-- **RAII**: Smart pointers for memory management
-
-## 🎓 Educational Value
-
-This project demonstrates:
-
-- Modern C++ practices (C++17)
-- Game architecture design
-- Object-oriented programming
-- Memory management with smart pointers
-- System design and integration
-- CMake build system
-
-## 🤝 Contributing
-
-This is an educational project demonstrating game development concepts in C++. Feel free to:
-
-- Add new character classes
-- Create new enemy types
-- Design new maps
-- Implement additional systems
-- Improve game balance
-- Add visual/audio (when integrating with game engines)
-
-## 📄 License
-
-This is a demonstration project for educational purposes.
-
-## 🎮 Play Now!
-
-```bash
-cd build
-./skyfall
-```
-
-Choose option 7 for the full demo experience showcasing all features!
-
----
-
-**Skyfall** - Where fantasy meets extraction shooter gameplay!
+- **Engine**: Godot 4.2+ (Forward+ renderer)
+- **Language**: GDScript only
+- **Data**: JSON files for item definitions and stash persistence
+- **No external dependencies**

@@ -1,0 +1,64 @@
+{
+	"items": [
+		{
+			"name": "Scrap Metal",
+			"value": 50,
+			"weight": 2.0,
+			"rarity": "common"
+		},
+		{
+			"name": "Circuit Board",
+			"value": 150,
+			"weight": 0.5,
+			"rarity": "uncommon"
+		},
+		{
+			"name": "Gold Chain",
+			"value": 500,
+			"weight": 0.3,
+			"rarity": "rare"
+		},
+		{
+			"name": "Military Radio",
+			"value": 300,
+			"weight": 3.0,
+			"rarity": "uncommon"
+		},
+		{
+			"name": "Diamond Ring",
+			"value": 1200,
+			"weight": 0.1,
+			"rarity": "legendary"
+		},
+		{
+			"name": "Med Kit",
+			"value": 200,
+			"weight": 1.5,
+			"rarity": "common"
+		},
+		{
+			"name": "CPU Chip",
+			"value": 400,
+			"weight": 0.2,
+			"rarity": "rare"
+		},
+		{
+			"name": "Fuel Can",
+			"value": 100,
+			"weight": 5.0,
+			"rarity": "common"
+		},
+		{
+			"name": "Night Vision Goggles",
+			"value": 800,
+			"weight": 1.0,
+			"rarity": "rare"
+		},
+		{
+			"name": "Broken Phone",
+			"value": 25,
+			"weight": 0.4,
+			"rarity": "common"
+		}
+	]
+}
