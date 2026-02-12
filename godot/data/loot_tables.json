@@ -1,0 +1,38 @@
+{
+	"world_common": [
+		{"item_id": "gold_coins", "weight": 30},
+		{"item_id": "health_potion", "weight": 20},
+		{"item_id": "bandit_ear", "weight": 5},
+		{"item_id": "rusty_sword", "weight": 10},
+		{"item_id": "leather_tunic", "weight": 8},
+		{"item_id": "wooden_shield", "weight": 8},
+		{"item_id": "iron_longsword", "weight": 5},
+		{"item_id": "chainmail_vest", "weight": 4},
+		{"item_id": "iron_buckler", "weight": 4},
+		{"item_id": "ring_of_haste", "weight": 3},
+		{"item_id": "shadow_dagger", "weight": 2},
+		{"item_id": "arcane_staff", "weight": 2},
+		{"item_id": "mystic_robes", "weight": 2},
+		{"item_id": "ancient_gem", "weight": 1}
+	],
+	"world_rare": [
+		{"item_id": "gold_coins", "weight": 15},
+		{"item_id": "health_potion", "weight": 10},
+		{"item_id": "iron_longsword", "weight": 12},
+		{"item_id": "chainmail_vest", "weight": 10},
+		{"item_id": "iron_buckler", "weight": 10},
+		{"item_id": "ring_of_haste", "weight": 10},
+		{"item_id": "shadow_dagger", "weight": 8},
+		{"item_id": "arcane_staff", "weight": 8},
+		{"item_id": "mystic_robes", "weight": 8},
+		{"item_id": "ancient_gem", "weight": 5}
+	],
+	"enemy_bandit": [
+		{"item_id": "gold_coins", "weight": 40},
+		{"item_id": "bandit_ear", "weight": 30},
+		{"item_id": "health_potion", "weight": 15},
+		{"item_id": "rusty_sword", "weight": 8},
+		{"item_id": "leather_tunic", "weight": 5},
+		{"item_id": "iron_longsword", "weight": 2}
+	]
+}

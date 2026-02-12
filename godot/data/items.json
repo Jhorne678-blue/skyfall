@@ -1,0 +1,187 @@
+{
+	"rusty_sword": {
+		"name": "Rusty Sword",
+		"type": "weapon",
+		"subtype": "sword",
+		"rarity": "common",
+		"description": "A worn blade, still sharp enough to draw blood.",
+		"stackable": false,
+		"sell_value": 10,
+		"stats": {
+			"damage": 8,
+			"attack_speed": 1.0,
+			"range": 2.0,
+			"damage_type": "slash"
+		}
+	},
+	"iron_longsword": {
+		"name": "Iron Longsword",
+		"type": "weapon",
+		"subtype": "sword",
+		"rarity": "uncommon",
+		"description": "A reliable blade forged from decent iron.",
+		"stackable": false,
+		"sell_value": 35,
+		"stats": {
+			"damage": 14,
+			"attack_speed": 0.9,
+			"range": 2.2,
+			"damage_type": "slash"
+		}
+	},
+	"shadow_dagger": {
+		"name": "Shadow Dagger",
+		"type": "weapon",
+		"subtype": "dagger",
+		"rarity": "rare",
+		"description": "A sleek dagger that seems to drink in light.",
+		"stackable": false,
+		"sell_value": 80,
+		"stats": {
+			"damage": 10,
+			"attack_speed": 1.6,
+			"range": 1.5,
+			"damage_type": "pierce",
+			"crit_chance": 0.15,
+			"move_speed_bonus": 0.5
+		}
+	},
+	"arcane_staff": {
+		"name": "Arcane Staff",
+		"type": "weapon",
+		"subtype": "staff",
+		"rarity": "rare",
+		"description": "Crackling with residual magic energy.",
+		"stackable": false,
+		"sell_value": 90,
+		"stats": {
+			"damage": 6,
+			"attack_speed": 0.7,
+			"range": 2.5,
+			"damage_type": "magic",
+			"magic_power": 20
+		}
+	},
+	"wooden_shield": {
+		"name": "Wooden Shield",
+		"type": "offhand",
+		"subtype": "shield",
+		"rarity": "common",
+		"description": "Simple but effective protection.",
+		"stackable": false,
+		"sell_value": 8,
+		"stats": {
+			"armor": 5,
+			"block_chance": 0.1
+		}
+	},
+	"iron_buckler": {
+		"name": "Iron Buckler",
+		"type": "offhand",
+		"subtype": "shield",
+		"rarity": "uncommon",
+		"description": "A small, sturdy shield favored by duelists.",
+		"stackable": false,
+		"sell_value": 30,
+		"stats": {
+			"armor": 8,
+			"block_chance": 0.15
+		}
+	},
+	"leather_tunic": {
+		"name": "Leather Tunic",
+		"type": "armor",
+		"subtype": "chest",
+		"rarity": "common",
+		"description": "Basic leather protection. Better than nothing.",
+		"stackable": false,
+		"sell_value": 12,
+		"stats": {
+			"armor": 4,
+			"max_health_bonus": 10
+		}
+	},
+	"chainmail_vest": {
+		"name": "Chainmail Vest",
+		"type": "armor",
+		"subtype": "chest",
+		"rarity": "uncommon",
+		"description": "Interlocking rings provide solid defense.",
+		"stackable": false,
+		"sell_value": 45,
+		"stats": {
+			"armor": 10,
+			"max_health_bonus": 20,
+			"move_speed_bonus": -0.3
+		}
+	},
+	"mystic_robes": {
+		"name": "Mystic Robes",
+		"type": "armor",
+		"subtype": "chest",
+		"rarity": "rare",
+		"description": "Enchanted robes that enhance magical abilities.",
+		"stackable": false,
+		"sell_value": 75,
+		"stats": {
+			"armor": 3,
+			"magic_power": 15,
+			"stamina_regen_bonus": 2.0,
+			"max_health_bonus": 5
+		}
+	},
+	"ring_of_haste": {
+		"name": "Ring of Haste",
+		"type": "trinket",
+		"rarity": "uncommon",
+		"description": "You feel lighter on your feet.",
+		"stackable": false,
+		"sell_value": 40,
+		"stats": {
+			"move_speed_bonus": 1.0,
+			"stamina_regen_bonus": 1.5
+		}
+	},
+	"health_potion": {
+		"name": "Health Potion",
+		"type": "consumable",
+		"rarity": "common",
+		"description": "Restores 30 health when consumed.",
+		"stackable": true,
+		"max_stack": 5,
+		"sell_value": 5,
+		"stats": {
+			"heal_amount": 30
+		}
+	},
+	"gold_coins": {
+		"name": "Gold Coins",
+		"type": "gold",
+		"rarity": "common",
+		"description": "Shiny currency.",
+		"stackable": true,
+		"max_stack": 999,
+		"sell_value": 1,
+		"stats": {}
+	},
+	"ancient_gem": {
+		"name": "Ancient Gem",
+		"type": "crafting_material",
+		"rarity": "epic",
+		"description": "A gem pulsing with ancient power. Valuable.",
+		"stackable": true,
+		"max_stack": 10,
+		"sell_value": 150,
+		"stats": {}
+	},
+	"bandit_ear": {
+		"name": "Bandit Ear",
+		"type": "crafting_material",
+		"rarity": "common",
+		"description": "Proof of a bandit slain. Has some trade value.",
+		"stackable": true,
+		"max_stack": 20,
+		"sell_value": 3,
+		"stats": {}
+	}
+}

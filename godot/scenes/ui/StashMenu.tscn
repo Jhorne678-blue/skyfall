@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3 uid="uid://stashmenu001"]
+
+[ext_resource type="Script" path="res://scripts/ui/StashMenuUI.gd" id="1_script"]
+
+[node name="StashMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.04, 0.08, 1)
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 400.0
+offset_bottom = 50.0
+text = "STASH & LOADOUT"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 60.0
+offset_right = -20.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StashPanel" type="PanelContainer" parent="HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HSplitContainer/StashPanel"]
+layout_mode = 2
+
+[node name="StashGrid" type="GridContainer" parent="HSplitContainer/StashPanel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 8
+
+[node name="LoadoutPanel" type="PanelContainer" parent="HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LoadoutContainer" type="VBoxContainer" parent="HSplitContainer/LoadoutPanel"]
+layout_mode = 2
+
+[node name="ItemInfoLabel" type="RichTextLabel" parent="HSplitContainer/LoadoutPanel"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Select an item from stash to equip."
+fit_content = true
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -50.0
+offset_right = 60.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Back"
